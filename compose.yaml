@@ -1,0 +1,7 @@
+services:
+  apagnan:
+    build: .
+    working_dir: /app
+    volumes:
+      - ./mario_ws:/app
+#    command: python script.py
