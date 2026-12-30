@@ -2,6 +2,9 @@ services:
   apagnan:
     build: .
     working_dir: /app
+    environment:
+      - DISPLAY=${DISPLAY}
     volumes:
       - ./mario_ws:/app
-#    command: python script.py
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    command: python3 main.py
