@@ -7,4 +7,11 @@ services:
     volumes:
       - ./mario_ws:/app
       - /tmp/.X11-unix:/tmp/.X11-unix
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
     command: python3 main.py

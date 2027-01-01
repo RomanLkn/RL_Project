@@ -1,13 +1,19 @@
 FROM node:24-slim
 
-RUN apt update && apt install -y python3 \
-python3-venv \
-g++ \
-libgl1 \
-libglu1-mesa
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/
 
-RUN python3 -m venv /opt/venv
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 \
+    g++ \
+    libgl1 \
+    libglu1-mesa \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN uv venv /opt/venv
+ENV VIRTUAL_ENV="/opt/venv"
 ENV PATH="/opt/venv/bin:$PATH"
 
 COPY requirements.txt /tmp/
-RUN pip install --no-cache-dir -r /tmp/requirements.txt \
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv pip install -r /tmp/requirements.txt

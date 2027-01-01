@@ -2,3 +2,6 @@ nes-py
 gym-super-mario-bros
 gymnasium
 numpy<2
+pillow
+opencv-python
+torch
